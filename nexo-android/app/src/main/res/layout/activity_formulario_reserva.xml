@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/nexo_darkest">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:background="@color/nexo_dark"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+
+        <ImageButton
+            android:id="@+id/btnVolver"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/white"
+            android:background="@null"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nueva reserva"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:paddingHorizontal="8dp"/>
+
+    </LinearLayout>
+
+    <!-- CONTENIDO CON SCROLL -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/tvAreaTitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Selecciona fecha y horario"
+                android:textColor="@color/white_70"
+                android:textSize="14sp"
+                android:layout_marginBottom="32dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FECHA"
+                android:textColor="@color/nexo_gold"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnSeleccionarFecha"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Seleccionar fecha"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/nexo_dark"
+                app:cornerRadius="12dp"
+                android:layout_marginBottom="24dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HORA DE INICIO"
+                android:textColor="@color/nexo_gold"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnHoraInicio"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Seleccionar hora de inicio"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/nexo_dark"
+                app:cornerRadius="12dp"
+                android:layout_marginBottom="24dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HORA DE FIN"
+                android:textColor="@color/nexo_gold"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnHoraFin"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Seleccionar hora de fin"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/nexo_dark"
+                app:cornerRadius="12dp"
+                android:layout_marginBottom="24dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NOTAS ADICIONALES"
+                android:textColor="@color/nexo_gold"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/etNotas"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:hint="Opcional"
+                android:inputType="textMultiLine"
+                android:gravity="top"
+                android:textColor="@color/white"
+                android:textColorHint="@color/white_40"
+                android:background="@color/nexo_dark"
+                android:padding="12dp"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tvContadorNotas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:text="0/200"
+                android:textColor="@color/white_40"
+                android:textSize="12sp"
+                android:layout_marginBottom="32dp"/>
+
+            <Button
+                android:id="@+id/btnConfirmarReserva"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Confirmar reserva"
+                android:textColor="@color/nexo_darkest"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="@color/nexo_gold"
+                app:cornerRadius="26dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

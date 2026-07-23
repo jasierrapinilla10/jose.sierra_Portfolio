@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predicción de Derrame Cerebral</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rojo: #C0392B;
+    --rojo-claro: #E74C3C;
+    --rosa: #FDECEA;
+    --rosa-med: #F5C6C1;
+    --oscuro: #1A1A2E;
+    --gris: #6B7280;
+    --blanco: #FFFFFF;
+    --verde: #27AE60;
+    --amarillo: #F39C12;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F9F5F4;
+    color: var(--oscuro);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #1A1A2E 0%, #2D1B1B 60%, #C0392B 100%);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(192,57,43,0.15);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(192,57,43,0.1);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(192,57,43,0.3);
+    border: 1px solid rgba(192,57,43,0.5);
+    color: #F5C6C1;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    color: #FFFFFF;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 span { color: #F5C6C1; }
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 32px;
+    font-weight: 700;
+    color: #F5C6C1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── SOBRE EL PROYECTO ── */
+  .sobre {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 24px 0;
+  }
+  .sobre h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: var(--oscuro);
+  }
+  .sobre p {
+    color: var(--gris);
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+  .cards-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+  .card-info {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 4px solid var(--rojo);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card-info .icon { font-size: 24px; margin-bottom: 8px; }
+  .card-info h3 { font-size: 13px; color: var(--gris); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .card-info p { font-size: 15px; font-weight: 600; color: var(--oscuro); margin: 0; }
+
+  /* ── PIPELINE ── */
+  .pipeline {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 50px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .pipeline h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 24px;
+    color: var(--oscuro);
+  }
+  .pasos {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .paso {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    padding: 16px 8px;
+    position: relative;
+  }
+  .paso:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--rosa-med);
+    z-index: 1;
+  }
+  .paso-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--rosa);
+    border: 2px solid var(--rosa-med);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 10px;
+  }
+  .paso:last-child .paso-icon { background: #E8F5E9; border-color: #A5D6A7; }
+  .paso h4 { font-size: 13px; font-weight: 600; color: var(--oscuro); margin-bottom: 4px; }
+  .paso p { font-size: 11px; color: var(--gris); line-height: 1.4; }
+
+  /* ── FORMULARIO ── */
+  .form-section {
+    background: white;
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 50px;
+  }
+  .form-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .form-section .subtitle {
+    color: var(--gris);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--oscuro);
+    margin-bottom: 6px;
+  }
+  .field label span {
+    font-weight: 400;
+    color: var(--gris);
+    font-size: 11px;
+    margin-left: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--oscuro);
+    background: #FAFAFA;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--rojo);
+    background: white;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin: 24px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rosa-med);
+  }
+  .btn-predecir {
+    width: 100%;
+    padding: 16px;
+    background: var(--rojo);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.5px;
+  }
+  .btn-predecir:hover { background: var(--rojo-claro); }
+  .btn-predecir:active { transform: scale(0.99); }
+
+  /* ── RESULTADO ── */
+  #resultado {
+    display: none;
+    margin-top: 28px;
+    border-radius: 12px;
+    padding: 28px;
+    animation: slideIn 0.4s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #resultado.stroke {
+    background: linear-gradient(135deg, #FDECEA, #FADBD8);
+    border: 2px solid var(--rojo);
+  }
+  #resultado.no-stroke {
+    background: linear-gradient(135deg, #E8F5E9, #D5F5E3);
+    border: 2px solid var(--verde);
+  }
+  .result-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .result-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .stroke .result-icon { background: rgba(192,57,43,0.15); }
+  .no-stroke .result-icon { background: rgba(39,174,96,0.15); }
+  .result-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .stroke .result-titulo { color: var(--rojo); }
+  .no-stroke .result-titulo { color: var(--verde); }
+  .result-sub { font-size: 13px; color: var(--gris); margin-top: 2px; }
+  .result-prob {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .prob-label { font-size: 13px; color: var(--gris); min-width: 120px; }
+  .prob-bar {
+    flex: 1;
+    height: 10px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .prob-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.8s ease;
+  }
+  .stroke .prob-fill { background: var(--rojo); }
+  .no-stroke .prob-fill { background: var(--verde); }
+  .prob-num { font-size: 16px; font-weight: 700; min-width: 50px; text-align: right; }
+  .stroke .prob-num { color: var(--rojo); }
+  .no-stroke .prob-num { color: var(--verde); }
+  .result-nota {
+    font-size: 12px;
+    color: var(--gris);
+    background: rgba(255,255,255,0.6);
+    padding: 10px 14px;
+    border-radius: 8px;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--gris);
+    font-size: 12px;
+    border-top: 1px solid #E5E7EB;
+  }
+
+  .loading { display: none; text-align: center; padding: 20px; color: var(--gris); font-size: 14px; }
+  .error-msg { display: none; background: #FFF3CD; border: 1px solid #F39C12; border-radius: 8px; padding: 14px; color: #856404; font-size: 13px; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Gestión de la Información · UTP</div>
+  <h1>¿Tiene este paciente riesgo de<br><span>derrame cerebral?</span></h1>
+  <p>Sistema de predicción basado en regresión logística entrenado con datos clínicos reales de 5,110 pacientes.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">5,110</span>
+      <span class="stat-label">Pacientes en el dataset</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">84%</span>
+      <span class="stat-label">Precisión del modelo</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">12</span>
+      <span class="stat-label">Variables clínicas</span>
+    </div>
+  </div>
+</div>
+
+<div class="sobre">
+
+  <!-- SOBRE EL PROYECTO -->
+  <h2>Sobre el proyecto</h2>
+  <p>Este sistema predice si un paciente tiene riesgo de sufrir un derrame cerebral basándose en sus datos clínicos y de estilo de vida. Fue desarrollado como proyecto final de la asignatura Gestión de la Información, e incluye limpieza de datos, entrenamiento del modelo, una API REST con FastAPI y contenerización con Docker.</p>
+
+  <div class="cards-info">
+    <div class="card-info">
+      <div class="icon">📊</div>
+      <h3>Dataset</h3>
+      <p>Kaggle Stroke Prediction Dataset</p>
+    </div>
+    <div class="card-info">
+      <div class="icon">🧮</div>
+      <h3>Modelo</h3>
+      <p>Regresión Logística</p>
+    </div>
+    <div class="card-info">
+      <div class="icon">⚡</div>
+      <h3>API</h3>
+      <p>FastAPI + Pydantic</p>
+    </div>
+    <div class="card-info">
+      <div class="icon">📦</div>
+      <h3>Despliegue</h3>
+      <p>Contenerizado con Docker</p>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="pipeline">
+    <h2>¿Cómo funciona?</h2>
+    <div class="pasos">
+      <div class="paso">
+        <div class="paso-icon">🧹</div>
+        <h4>Limpiar datos</h4>
+        <p>Imputación de nulos, corrección de categorías</p>
+      </div>
+      <div class="paso">
+        <div class="paso-icon">🧮</div>
+        <h4>Entrenar modelo</h4>
+        <p>Regresión Logística con 80% de los datos</p>
+      </div>
+      <div class="paso">
+        <div class="paso-icon">⚡</div>
+        <h4>Crear API</h4>
+        <p>FastAPI expone el modelo para consultas</p>
+      </div>
+      <div class="paso">
+        <div class="paso-icon">📦</div>
+        <h4>Docker</h4>
+        <p>Todo empaquetado y listo para correr</p>
+      </div>
+      <div class="paso">
+        <div class="paso-icon">✅</div>
+        <h4>Resultado</h4>
+        <p>Predicción con probabilidad en tiempo real</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="form-section">
+    <h2>Consultar predicción</h2>
+    <p class="subtitle">Ingresa los datos del paciente y el sistema calculará el riesgo de derrame cerebral.</p>
+
+    <div class="section-label">Datos personales</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Sexo</label>
+        <select id="gender">
+          <option value="0">Masculino</option>
+          <option value="1">Femenino</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Edad <span>años</span></label>
+        <input type="number" id="age" value="67" min="1" max="120">
+      </div>
+      <div class="field">
+        <label>Estado civil</label>
+        <select id="ever_married">
+          <option value="1">Casado/a</option>
+          <option value="0">Soltero/a</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tipo de residencia</label>
+        <select id="Residence_type">
+          <option value="1">Urbana</option>
+          <option value="0">Rural</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-label">Condiciones médicas</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>¿Tiene hipertensión?</label>
+        <select id="hypertension">
+          <option value="0">No</option>
+          <option value="1">Sí</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>¿Tiene enfermedad cardiaca?</label>
+        <select id="heart_disease">
+          <option value="0">No</option>
+          <option value="1">Sí</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Glucosa promedio <span>mg/dL</span></label>
+        <input type="number" id="avg_glucose_level" value="228.69" step="0.01" min="1">
+      </div>
+      <div class="field">
+        <label>IMC (Peso corporal) <span>kg/m²</span></label>
+        <input type="number" id="bmi" value="36.6" step="0.1" min="1">
+      </div>
+    </div>
+
+    <div class="section-label">Estilo de vida</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Tipo de trabajo</label>
+        <select id="work_type">
+          <option value="Private">Empleado privado</option>
+          <option value="Self-employed">Independiente</option>
+          <option value="Govt_job">Empleado público</option>
+          <option value="children">Menor de edad</option>
+          <option value="Never_worked">Nunca ha trabajado</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Hábito de fumar</label>
+        <select id="smoking_status">
+          <option value="formerly smoked">Ex fumador/a</option>
+          <option value="never smoked">Nunca ha fumado</option>
+          <option value="smokes">Fuma actualmente</option>
+          <option value="Unknown">No disponible</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-predecir" onclick="predecir()">Calcular riesgo de derrame</button>
+
+    <div class="loading" id="loading">⏳ Analizando datos del paciente...</div>
+    <div class="error-msg" id="error-msg"></div>
+    <div id="resultado"></div>
+  </div>
+
+</div>
+
+<footer>
+  Proyecto Final · Gestión de la Información · Universidad Tecnológica de Panamá<br>
+  Karla Colina · Jeesit Martínez · David Concepción · Andrés Mendoza · Octavio Ramos · José Sierra
+</footer>
+
+<script>
+async function predecir() {
+  const loading = document.getElementById('loading');
+  const resultado = document.getElementById('resultado');
+  const errorMsg = document.getElementById('error-msg');
+
+  resultado.style.display = 'none';
+  errorMsg.style.display = 'none';
+  loading.style.display = 'block';
+
+  // Construir payload
+  const workType = document.getElementById('work_type').value;
+  const smokingStatus = document.getElementById('smoking_status').value;
+
+  const payload = {
+    gender: parseInt(document.getElementById('gender').value),
+    age: parseFloat(document.getElementById('age').value),
+    hypertension: parseInt(document.getElementById('hypertension').value),
+    heart_disease: parseInt(document.getElementById('heart_disease').value),
+    ever_married: parseInt(document.getElementById('ever_married').value),
+    Residence_type: parseInt(document.getElementById('Residence_type').value),
+    avg_glucose_level: parseFloat(document.getElementById('avg_glucose_level').value),
+    bmi: parseFloat(document.getElementById('bmi').value),
+    work_type_Never_worked: workType === 'Never_worked' ? 1 : 0,
+    work_type_Private: workType === 'Private' ? 1 : 0,
+    work_type_Self_employed: workType === 'Self-employed' ? 1 : 0,
+    work_type_children: workType === 'children' ? 1 : 0,
+    smoking_status_formerly_smoked: smokingStatus === 'formerly smoked' ? 1 : 0,
+    smoking_status_never_smoked: smokingStatus === 'never smoked' ? 1 : 0,
+    smoking_status_smokes: smokingStatus === 'smokes' ? 1 : 0,
+  };
+
+  try {
+    const res = await fetch('http://localhost:8000/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) throw new Error('Error en el servidor: ' + res.status);
+    const data = await res.json();
+
+    loading.style.display = 'none';
+
+    const esStroke = data.prediccion_binaria === 1;
+    const prob = Math.round(data.probabilidad_stroke * 100);
+
+    resultado.className = esStroke ? 'stroke' : 'no-stroke';
+    resultado.innerHTML = `
+      <div class="result-header">
+        <div class="result-icon">${esStroke ? '⚠️' : '✅'}</div>
+        <div>
+          <div class="result-titulo">${esStroke ? 'Riesgo detectado de derrame' : 'Sin riesgo significativo'}</div>
+          <div class="result-sub">${esStroke ? 'El modelo identificó factores de riesgo elevados en este paciente' : 'El modelo no detectó factores de riesgo elevados en este paciente'}</div>
+        </div>
+      </div>
+      <div class="result-prob">
+        <span class="prob-label">Probabilidad de derrame</span>
+        <div class="prob-bar"><div class="prob-fill" style="width: 0%" id="prob-fill"></div></div>
+        <span class="prob-num">${prob}%</span>
+      </div>
+      <div class="result-nota">
+        ⚠️ Este resultado es generado por un modelo estadístico con fines académicos y no sustituye el diagnóstico de un profesional médico.
+      </div>
+    `;
+    resultado.style.display = 'block';
+
+    setTimeout(() => {
+      const fill = document.getElementById('prob-fill');
+      if (fill) fill.style.width = prob + '%';
+    }, 100);
+
+  } catch (e) {
+    loading.style.display = 'none';
+    errorMsg.textContent = '⚠️ No se pudo conectar con el API. Asegúrate de que Docker esté corriendo en localhost:8000. Error: ' + e.message;
+    errorMsg.style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>

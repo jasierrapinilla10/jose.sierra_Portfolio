@@ -1,0 +1,25 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Nexo" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/nexo_gold</item>
+        <item name="colorPrimaryVariant">@color/nexo_orange</item>
+        <item name="colorOnPrimary">@color/nexo_darkest</item>
+        <item name="android:windowBackground">@color/nexo_darkest</item>
+        <item name="colorAccent">@color/nexo_gold</item>
+    </style>
+
+    <style name="Theme.Nexo.ActionBar" parent="Theme.Nexo">
+        <item name="windowActionBar">true</item>
+        <item name="windowNoTitle">false</item>
+        <item name="actionBarStyle">@style/NexoActionBar</item>
+    </style>
+
+    <style name="NexoActionBar" parent="Widget.AppCompat.ActionBar">
+        <item name="background">@color/nexo_dark</item>
+        <item name="titleTextStyle">@style/NexoActionBarTitle</item>
+    </style>
+
+    <style name="NexoActionBarTitle" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/nexo_gold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+</resources>
