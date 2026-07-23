@@ -4,8 +4,8 @@ Estudiante de Ingeniería en Sistemas y Computación (UTP, egreso 2027). Este re
 
 ## Contacto
 
-- LinkedIn: _agrega tu link aquí_
-- Correo: _agrega tu correo aquí_
+- LinkedIn: https://www.linkedin.com/in/jose-alejandro-sierra-pinilla/
+- Correo: jasierrapinilla10@gmail.com
 
 ## Proyectos
 
