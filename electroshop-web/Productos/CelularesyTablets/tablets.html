@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tablets | ElectroShop</title>
+  <link rel="stylesheet" href="../../Css/index_estilos.css">
+  <link rel="icon" href="../../Img/Index/logo.jpeg" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .catalogo-productos {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .grid-productos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .catalogo-productos {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.catalogo-productos h2 {
+  margin-top: 10px; /* sube el título */
+  margin-bottom: 20px; /* mantiene espacio con los productos */
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+
+    .card-producto img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+    }
+
+    .card-producto h3 {
+      color: #000;
+      font-size: 1rem;
+      margin: 10px 0;
+    }
+
+    .card-producto .precio {
+      color: green;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      background-color: #f5f5f5;
+      padding: 30px 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <img src="../../Img/Index/logoprincipal.jpeg" alt="Logo ElectroShop" class="logo" />
+    <div class="search-container">
+      <input type="text" placeholder="Buscar productos...">
+      <button><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+    <div class="user-icons">
+      <a href="../../carrito.html"><i class="fa-solid fa-cart-shopping"></i><sup>0</sup></a>
+      <a href="../../perfil.jsp"><i class="fa-regular fa-user"></i></a>
+    </div>
+  </div> 
+</header>
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-container">
+    <ul class="menu-principal">
+      <li class="productos-dropdown">
+        <a href="#">Productos <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="submenu-horizontal">
+          <ul>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-headphones"></i><a href="accesorios.html">Accesorios</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="../Accesorios/audifonos.html">Audífonos</a></li>
+                  <li><a href="../Accesorios/cargadores.html">Cargadores</a></li>
+                  <li><a href="../Accesorios/cables.html">Cables</a></li>
+                  <li><a href="../Accesorios/fundas.html">Fundas</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-house"></i><a href="#">Casa Inteligente</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="../CasaInteligente/luces.html">Luces</a></li>
+                  <li><a href="../CasaInteligente/enchufes.html">Enchufes</a></li>
+                  <li><a href="../CasaInteligente/seguridad.html">Seguridad</a></li>
+                  <li><a href="../CasaInteligente/asistentes.html">Asistentes de voz</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-mobile-screen-button"></i><a href="#">Celulares | Tabletas</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="smartphones.html">Smartphones</a></li>
+                  <li><a href="tablets.html">Tablets</a></li>
+                  <li><a href="smartwatches.html">Smartwatches</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-microchip"></i><a href="#">Componentes</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="../Componentes/placasbase.html">Placas base</a></li>
+                  <li><a href="../Componentes/procesadores.html">Procesadores</a></li>
+                  <li><a href="../Componentes/memoria.html">Memoria RAM</a></li>
+                  <li><a href="../Componentes/tarjetagrafica.html">Tarjetas gráficas</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-laptop"></i><a href="#">Computadoras</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="../Computadoras/laptops.html">Laptops</a></li>
+                  <li><a href="../Computadoras/PCescritorio.html">PC de Escritorio</a></li>
+                  <li><a href="../Computadoras/allinone.html">All-in-One</a></li>
+                  <li><a href="../Computadoras/miniPC.html">Mini PC</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-robot"></i><a href="#">Inteligencia Artificial</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="../InteligenciaArtificial/chatbots.html">Chatbots</a></li>
+                  <li><a href="../InteligenciaArtificial/reconocimientoVoz.html">Reconocimiento de voz</a></li>
+                  <li><a href="../InteligenciaArtificial/sistemasdevision.html">Sistemas de visión</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-keyboard"></i><a href="#">Periféricos</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="../Perifericos/teclados.html">Teclados</a></li>
+                  <li><a href="../Perifericos/mouses.html">Mouses</a></li>
+                  <li><a href="../Perifericos/webcams.html">Webcams</a></li>
+                  <li><a href="../Perifericos/monitores.html">Monitores</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-handshake"></i><a href="#">Servicios</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="../Servicios/instalacion.html">Instalación</a></li>
+                  <li><a href="../Servicios/garantias.html">Garantías</a></li>
+                  <li><a href="../Servicios/soportetecnico.html">Soporte técnico</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-boxes-stacked"></i><a href="#">Suministros</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="../Suministros/tintas.html">Tintas</a></li>
+                  <li><a href="../Suministros/papel.html">Papel</a></li>
+                  <li><a href="../Suministros/accesoriosdeimpresion.html">Accesorios de impresión</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="../../Index.html">Inicio</a></li>
+      <li><a href="#">Lo nuevo</a></li>
+      <li><a href="#">Todos los productos</a></li>
+      <li><a href="#">Ofertas</a></li>
+      <li><a href="#">Corporativo</a></li>
+       <li class="phone-contact">
+    <i class="fa-solid fa-phone"></i>
+    <a href="#">+507 6547-5938 / +507 260-7959</a>
+  </li>
+</ul>
+</nav>
+
+<section class="catalogo-productos">
+  <h2>💻 Tablets</h2>
+  <div class="grid-productos">
+    <div class="card-producto">
+      <a href="../../DescripcionDeProductos/tablet.html" class="card-link">
+      <img src="../../Img/Tablets/SamsungA8.jpg" alt="Tablet 1">
+      <h3>Samsung Galaxy Tab A8</h3>
+      <p class="precio">$219.00</p>
+    </a>
+    </div>
+    <div class="card-producto">
+      <img src="../../Img/Tablets/Ipad.avif" alt="Tablet 2">
+      <h3>iPad 9na Generación 64GB</h3>
+      <p class="precio">$349.99</p>
+    </div>
+    <div class="card-producto">
+      <img src="../../Img/Tablets/AmazonFire.jpg" alt="Tablet 3">
+      <h3>Amazon Fire HD 10</h3>
+      <p class="precio">$149.90</p>
+    </div>
+    <div class="card-producto">
+      <img src="../../Img/Tablets/Huawey.webp" alt="Tablet 4">
+      <h3>Huawei MatePad T10</h3>
+      <p class="precio">$179.50</p>
+    </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-middle">
+    <div class="footer-brand">
+      <img src="../../Img/Index/logoprincipal.jpeg" alt="Logo ElectroShop" class="footer-logo">
+      <p><i class="fa-solid fa-location-dot"></i> Vía Ricardo J. Alfaro, Planta Baja</p>
+      <p><i class="fa-solid fa-phone"></i> +507 6547-5938</p>
+      <p><i class="fa-solid fa-envelope"></i> webmaster@electroshop.com</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>COMPAÑÍA</h4>
+      <ul>
+        <li><a href="#">Acerca de nosotros</a></li>
+        <li><a href="#">Contáctenos</a></li>
+        <li><a href="#">Políticas de Garantías</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Métodos de Pago</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>INFORMACIÓN</h4>
+      <ul>
+        <li><a href="#">Mi cuenta</a></li>
+        <li><a href="#">Mi carrito</a></li>
+        <li><a href="#">Lista de deseos</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>CONTACTO</h4>
+      <ul>
+        <li><a href="#">Servicio y Soporte</a></li>
+        <li><a href="#">Técnico</a></li>
+        <li><a href="#">Armado de PC</a></li>
+        <li><a href="#">Corporativo</a></li>
+        <li><a href="#">Centros Autorizados</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Copyright © 2024 ElectroShop, S.A.</p>
+    <div class="footer-payments">
+      <img src="../../Img/Index/clave.png" alt="Clave">
+      <img src="../../Img/Index/visa.png" alt="Visa">
+      <img src="../../Img/Index/yappy.png" alt="Yappy">
+      <img src="../../Img/Index/efectivo.avif" alt="Efectivo">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

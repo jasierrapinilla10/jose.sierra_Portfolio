@@ -1,0 +1,355 @@
+<!-- Proyecto Programacíon ElectroShop
+ Johset Gómez
+ Abilio Ortega
+ Jaime Young
+ Madeline Delgado
+ Joaquin Concepción
+ Emmanuel Hernandez -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pago | ElectroShop</title>
+  <link rel="stylesheet" href="Css/index_estilos.css">
+  <link rel="stylesheet" href="Css/pagos.css">
+  <link rel="icon" href="Img/Index/logoprincipal.jpeg" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+   
+<header>
+
+ <div class="top-bar">
+    <img src="Img/Index/logoprincipal.jpeg" alt="Logo ElectroShop" class="logo" />
+
+    <div class="search-container">
+      <input type="text" placeholder="Buscar productos...">
+      <button><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+
+    <div class="user-icons">
+      <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i></a>
+      <a href="register.html"><i class="fa-solid fa-user-plus"></i></a>
+      <a href="carrito.html"><i class="fa-solid fa-cart-shopping"></i><sup>0</sup></a>
+      <a href="perfil.jsp"><i class="fa-regular fa-user"></i></a>
+    </div>
+  </div>
+ 
+</header>
+
+<!-- Barra de navegación -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-container">
+    <ul class="menu-principal">
+      <li class="productos-dropdown">
+        <a href="#">Productos <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="submenu-horizontal">
+          <ul>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-headphones"></i><a href="#">Accesorios</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="#">Audífonos</a></li>
+                  <li><a href="#">Cargadores</a></li>
+                  <li><a href="#">Cables</a></li>
+                  <li><a href="#">Fundas</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-house"></i><a href="#">Casa Inteligente</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="#">Luces</a></li>
+                  <li><a href="#">Enchufes</a></li>
+                  <li><a href="#">Seguridad</a></li>
+                  <li><a href="#">Asistentes de voz</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-mobile-screen-button"></i><a href="#">Celulares | Tabletas</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="#">Smartphones</a></li>
+                  <li><a href="#">Tablets</a></li>
+                  <li><a href="#">Smartwatches</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-microchip"></i><a href="#">Componentes</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="#">Placas base</a></li>
+                  <li><a href="#">Procesadores</a></li>
+                  <li><a href="#">Memoria RAM</a></li>
+                  <li><a href="#">Tarjetas gráficas</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-laptop"></i><a href="#">Computadoras</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="#">Laptops</a></li>
+                  <li><a href="#">PC de Escritorio</a></li>
+                  <li><a href="#">All-in-One</a></li>
+                  <li><a href="#">Mini PC</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-robot"></i><a href="#">Inteligencia Artificial</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="#">Chatbots</a></li>
+                  <li><a href="#">Reconocimiento de voz</a></li>
+                  <li><a href="#">Sistemas de visión</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-keyboard"></i><a href="#">Periféricos</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="#">Teclados</a></li>
+                  <li><a href="#">Mouses</a></li>
+                  <li><a href="#">Webcams</a></li>
+                  <li><a href="#">Monitores</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-handshake"></i><a href="#">Servicios</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="#">Instalación</a></li>
+                  <li><a href="#">Garantías</a></li>
+                  <li><a href="#">Soporte técnico</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-boxes-stacked"></i><a href="#">Suministros</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="#">Tintas</a></li>
+                  <li><a href="#">Papel</a></li>
+                  <li><a href="#">Accesorios de impresión</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="Index.html">Inicio</a></li>
+      <li><a href="nuevo.html">Lo nuevo</a></li>
+      <li><a href="todoslosproductos.html">Todos los productos</a></li>
+      <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+      <li><a href="https://www.instagram.com/electroshopprog?igsh=bHFyeTg4N3poYmZt"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+  </li>
+</ul>
+  </div>
+</nav>
+
+<main class="contenedor-pago">
+  <!-- FACTURA COMPLETA -->
+  <section class="factura-completa">
+    <h2>Factura del pedido</h2>
+    <div class="cuadro-factura">
+
+      <h3>Datos del cliente</h3>
+      <form id="form-pedido" action="guardarPedido.jsp" method="post">
+  <div class="form-group">
+    <label for="nombreCliente">Nombre:</label>
+    <input type="text" id="nombreCliente" name="nombre" required>
+  </div>
+
+  <div class="form-group">
+    <label for="correoCliente">Correo:</label>
+    <input type="email" id="correoCliente" name="correo" required>
+  </div>
+
+  <div class="form-group">
+    <label for="telefonoCliente">Teléfono:</label>
+    <input type="tel" id="telefonoCliente" name="telefono" required>
+  </div>
+
+  <div class="form-group">
+    <label for="direccion">Dirección:</label>
+    <input type="text" id="direccion" name="direccion" required>
+  </div>
+
+  <div id="inputs-productos"></div>
+
+  <input type="hidden" name="total" id="totalFinal">
+
+  <button type="button" id="btn-confirmar">Confirmar pedido</button>
+</form>
+
+  </section>
+
+  <!-- RESUMEN DEL PEDIDO -->
+  <aside class="resumen-pedido">
+    <h2>Resumen del pedido</h2>
+    <!-- Se llenará con JS -->
+  <div id="resumen-productos"></div>
+  <hr>
+  <p class="total"><strong>Total: US$<span id="resumen-total">0.00</span></strong></p>
+  </aside>
+
+</main>
+
+<script>
+
+ const usuario = {
+  id: 1, // Puedes usar el id desde la sesión si estás conectado
+  nombre: document.getElementById("nombreCliente").value,
+  correo: document.getElementById("correoCliente").value,
+  telefono: document.getElementById("telefonoCliente").value
+};
+
+  // Referencias a inputs y contenedores
+  const delivery = document.getElementById("delivery");
+  const retirar = document.getElementById("retirar");
+  const direccion = document.getElementById("direccion");
+  const direccionDiv = document.getElementById("direccion-entrega");
+
+  // Factura (datos del cliente en resumen)
+  const nombreFactura = document.getElementById("factura-nombre");
+  const correoFactura = document.getElementById("factura-correo");
+  const telefonoFactura = document.getElementById("factura-telefono");
+  const entregaFactura = document.getElementById("factura-entrega");
+  const direccionFactura = document.getElementById("factura-direccion");
+  const direccionFacturaContenedor = document.getElementById("factura-direccion-container");
+
+  // Inicializar valores en vista tipo factura
+  function cargarDatosUsuario() {
+    nombreFactura.textContent = usuario.nombre;
+    correoFactura.textContent = usuario.correo;
+    telefonoFactura.textContent = usuario.telefono;
+  }
+
+  // Confirmar pedido (simulación de envío al backend)
+  function confirmarPedido() {
+    const tipo_entrega = delivery.checked ? "delivery" : "retiro";
+    const direccion_texto = direccion.value.trim();
+
+    const productos = [
+      { producto_id: 101, nombre: "Funda iPhone 13", cantidad: 1, precio: 12.99 },
+      { producto_id: 202, nombre: "Smartwatch T1", cantidad: 2, precio: 49.99 }
+    ];
+
+    const pedido = {
+      usuario_id: usuario.id,
+      tipo_entrega,
+      direccion: tipo_entrega === "delivery" ? direccion_texto : null,
+      productos
+    };
+
+    fetch("procesar_pedido.jsp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(pedido)
+})
+.then(response => response.json())
+.then(data => {
+  if (data.status === "ok") {
+    alert("✅ Pedido registrado correctamente. Código: " + data.pedido_id);
+    window.location.href = "index.html";
+  } else {
+    alert("❌ Error al registrar pedido.");
+  }
+})
+.catch(error => {
+  console.error("Error al enviar:", error);
+  alert("⚠️ No se pudo enviar el pedido.");
+});
+
+  }
+
+  // Eventos
+  delivery.addEventListener("change", actualizarFacturaEntrega);
+  retirar.addEventListener("change", actualizarFacturaEntrega);
+  direccion.addEventListener("input", actualizarFacturaEntrega);
+
+  // Inicializar
+  cargarDatosUsuario();
+  actualizarFacturaEntrega();
+</script>
+
+<script>
+  function mostrarResumenPedido() {
+    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    const resumen = document.getElementById("resumen-productos");
+    let total = 0;
+
+    carrito.forEach(p => {
+      const subtotal = p.precio * p.cantidad;
+      total += subtotal;
+
+      const div = document.createElement("div");
+      div.className = "item-resumen";
+      div.innerHTML = `
+        <p><strong>${p.nombre}</strong></p>
+        <p>Cantidad: ${p.cantidad}</p>
+        <p>Precio: US$${p.precio.toFixed(2)} c/u</p>
+      `;
+      resumen.appendChild(div);
+    });
+
+    document.getElementById("resumen-total").textContent = total.toFixed(2);
+  }
+
+  mostrarResumenPedido();
+</script>
+
+<script>
+document.getElementById("btn-confirmar").addEventListener("click", function () {
+  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+  if (carrito.length === 0) {
+    alert("El carrito está vacío.");
+    return;
+  }
+
+  const formulario = document.getElementById("form-pedido");
+  const contenedor = document.getElementById("inputs-productos");
+  contenedor.innerHTML = ""; // limpiar si ya existía contenido
+
+  let total = 0;
+
+  carrito.forEach(producto => {
+    const inputNombre = document.createElement("input");
+    inputNombre.type = "hidden";
+    inputNombre.name = "producto[]";
+    inputNombre.value = producto.nombre;
+
+    const inputCantidad = document.createElement("input");
+    inputCantidad.type = "hidden";
+    inputCantidad.name = "cantidad[]";
+    inputCantidad.value = producto.cantidad;
+
+    const inputPrecio = document.createElement("input");
+    inputPrecio.type = "hidden";
+    inputPrecio.name = "precio[]";
+    inputPrecio.value = producto.precio;
+
+    total += producto.precio * producto.cantidad;
+
+    contenedor.appendChild(inputNombre);
+    contenedor.appendChild(inputCantidad);
+    contenedor.appendChild(inputPrecio);
+  });
+
+  document.getElementById("totalFinal").value = total.toFixed(2);
+
+  // Ahora sí se envía el formulario
+  formulario.submit();
+});
+</script>
+
+</body>
+</html>

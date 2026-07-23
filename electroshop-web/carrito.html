@@ -1,0 +1,242 @@
+<!-- Proyecto Programacíon ElectroShop
+ Johset Gómez
+ Abilio Ortega
+ Jaime Young
+ Madeline Delgado
+ Joaquin Concepción
+ Emmanuel Hernandez -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrito | ElectroShop</title>
+  <link rel="stylesheet" href="Css/index_estilos.css">
+  <link rel="stylesheet" href="Css/carrito.css">
+  <link rel="icon" href="Img/Index/logo.jpeg" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Encabezado de la página -->
+<header>
+  <div class="top-bar">
+    <img src="Img/Index/logoprincipal.jpeg" alt="Logo ElectroShop" class="logo" />
+    
+    <!-- Barra de búsqueda -->
+    <div class="search-container">
+    <input type="text" id="busqueda" placeholder="Buscar en Google...">
+    <button onclick="buscarEnGoogle()">Buscar</button>
+  </button>
+   </div>
+    
+    <!-- Iconos de usuario y carrito -->
+    <div class="user-icons">
+      <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i></a>
+      <a href="register.html"><i class="fa-solid fa-user-plus"></i></a>
+      <a href="carrito.html"><i class="fa-solid fa-cart-shopping"></i><sup>0</sup></a>
+      <a href="perfil.jsp"><i class="fa-regular fa-user"></i></a>
+    </div>
+  </div>
+</header>
+
+<!-- Barra de navegación -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-container">
+    <ul class="menu-principal">
+      <li class="productos-dropdown">
+        <a href="#">Productos <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="submenu-horizontal">
+          <ul>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-headphones"></i><a href="Categorias/accesorios.html">Accesorios</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="Productos/Accesorios/audifonos.html">Audífonos</a></li>
+                  <li><a href="Productos/Accesorios/cargadores.html">Cargadores</a></li>
+                  <li><a href="Productos/Accesorios/cables.html">Cables</a></li>
+                  <li><a href="Productos/Accesorios/fundas.html">Fundas</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-house"></i><a href="Categorias/CasaInteligente.html">Casa Inteligente</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="Productos/CasaInteligente/luces.html">Luces</a></li>
+                  <li><a href="Productos/CasaInteligente/enchufes.html">Enchufes</a></li>
+                  <li><a href="Productos/CasaInteligente/seguridad.html">Seguridad</a></li>
+                  <li><a href="Productos/CasaInteligente/asistentes.html">Asistentes de voz</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-mobile-screen-button"></i><a href="Categorias/CelularesyTablets.html">Celulares | Tabletas</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="Productos/CelularesyTablets/smartphones.html">Smartphones</a></li>
+                  <li><a href="Productos/CelularesyTablets/tablets.html">Tablets</a></li>
+                  <li><a href="Productos/CelularesyTablets/smartwatches.html">Smartwatches</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-microchip"></i><a href="Categorias/Componentes.html">Componentes</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="Productos/Componentes/placasbase.html">Placas base</a></li>
+                  <li><a href="Productos/Componentes/procesadores.html">Procesadores</a></li>
+                  <li><a href="Productos/Componentes/memoria.html">Memoria RAM</a></li>
+                  <li><a href="Productos/Componentes/tarjetagrafica.html">Tarjetas gráficas</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-laptop"></i><a href="Categorias/Computadoras.html">Computadoras</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="Productos/Computadoras/laptops.html">Laptops</a></li>
+                  <li><a href="Productos/Computadoras/PCescritorio.html">PC de Escritorio</a></li>
+                  <li><a href="Productos/Computadoras/allinone.html">All-in-One</a></li>
+                  <li><a href="Productos/Computadoras/miniPC.html">Mini PC</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-robot"></i><a href="Categorias/InteligenciaArtificial.html">Inteligencia Artificial</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="Productos/InteligenciaArtificial/chatbots.html">Chatbots</a></li>
+                  <li><a href="Productos/InteligenciaArtificial/reconocimientoVoz.html">Reconocimiento de voz</a></li>
+                  <li><a href="Productos/InteligenciaArtificial/sistemasdevision.html">Sistemas de visión</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-keyboard"></i><a href="Categorias/Perifericos.html">Periféricos</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="Productos/Perifericos/teclados.html">Teclados</a></li>
+                  <li><a href="Productos/Perifericos/mouses.html">Mouses</a></li>
+                  <li><a href="Productos/Perifericos/webcams.html">Webcams</a></li>
+                  <li><a href="Productos/Perifericos/monitores.html">Monitores</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-handshake"></i><a href="Categorias/Servicios.html">Servicios</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="Productos/Servicios/instalacion.html">Instalación</a></li>
+                  <li><a href="Productos/Servicios/garantias.html">Garantías</a></li>
+                  <li><a href="Productos/Servicios/soportetecnico.html">Soporte técnico</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subcategoria-hover">
+              <i class="fa-solid fa-boxes-stacked"></i><a href="Categorias/Suministros.html">Suministros</a>
+              <div class="sub-submenu-horizontal">
+                <ul>
+                  <li><a href="Productos/Suministros/tintas.html">Tintas</a></li>
+                  <li><a href="Productos/Suministros/papel.html">Papel</a></li>
+                  <li><a href="Productos/Suministros/accesoriosdeimpresion.html">Accesorios de impresión</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="Index.html">Inicio</a></li>
+      <li><a href="nuevo.html">Lo nuevo</a></li>
+      <li><a href="todoslosproductos.html">Todos los productos</a></li>
+      <li><a href="ofertas.html">Ofertas</a></li>
+      <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+      <li><a href="https://www.instagram.com/electroshopprog?igsh=bHFyeTg4N3poYmZt"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+  </li>
+</ul>
+</nav>
+
+<!-- Contenido principal: Carrito de compras -->
+<main class="carrito-contenedor">
+
+  <!-- COLUMNA IZQUIERDA -->
+  <section class="carrito-items" id="carrito-items">
+    <h2>Carrito</h2>
+  </section>
+
+  <!-- COLUMNA DERECHA -->
+  <aside class="resumen-carrito">
+    <h3>Resumen del pedido</h3>
+    <p class="subtotal">Subtotal (<span id="total-cant">3</span> productos): 
+      <strong>US$<span id="total-precio">112.97</span></strong>
+    </p>
+    <a href="pago.html" class="btn-pago">Proceder al pago</a>
+  </aside>
+</main>
+
+<!-- Script para manipular el carrito con JavaScript -->
+<script>
+  // Función para renderizar los productos en el carrito desde el almacenamiento local
+  function renderizarCarrito() {
+    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    const contenedor = document.getElementById("carrito-items");
+    let total = 0;
+    let totalProductos = 0;
+
+    carrito.forEach((p, index) => {
+      const subtotal = p.precio * p.cantidad;
+      total += subtotal;
+      totalProductos += p.cantidad;
+
+      const item = document.createElement("div");
+      item.className = "item-carrito";
+      item.innerHTML = `
+        <img src="${p.imagen}" alt="${p.nombre}">
+        <div class="info-producto">
+          <h3>${p.nombre}</h3>
+          <p class="precio">US$<span>${p.precio.toFixed(2)}</span></p>
+          <div class="controles">
+            <button onclick="cambiarCantidad(${index}, -1)">-</button>
+            <span class="cantidad">${p.cantidad}</span>
+            <button onclick="cambiarCantidad(${index}, 1)">+</button>
+            <button onclick="eliminar(${index})"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      `;
+      contenedor.appendChild(item);
+    });
+
+    document.getElementById("total-cant").textContent = totalProductos;
+    document.getElementById("total-precio").textContent = total.toFixed(2);
+  }
+
+  // Función para cambiar la cantidad de un producto en el carrito
+  function cambiarCantidad(index, delta) {
+    let carrito = JSON.parse(localStorage.getItem("carrito"));
+    carrito[index].cantidad += delta;
+    if (carrito[index].cantidad <= 0) carrito.splice(index, 1);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    location.reload();
+  }
+
+  // Función para eliminar un producto del carrito
+  function eliminar(index) {
+    let carrito = JSON.parse(localStorage.getItem("carrito"));
+    carrito.splice(index, 1);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    location.reload();
+  }
+
+  // Llamada a la función para renderizar el carrito al cargar la página
+  renderizarCarrito();
+</script>
+
+<script>
+  function buscarEnGoogle() {
+    const consulta = document.getElementById("busqueda").value;
+    const url = "https://www.google.com/search?q=" + encodeURIComponent(consulta);
+    window.location.href = url;
+  }
+</script>
+
+</body>
+</html>

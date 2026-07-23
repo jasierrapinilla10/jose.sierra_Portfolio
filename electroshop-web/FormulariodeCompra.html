@@ -1,0 +1,121 @@
+<!-- Proyecto Programacíon ElectroShop
+ Johset Gómez
+ Abilio Ortega
+ Jaime Young
+ Madeline Delgado
+ Joaquin Concepción
+ Emmanuel Hernandez -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario de Compra</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f9f9f9;
+    }
+    .formulario {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .boton {
+      margin-top: 20px;
+      background-color: #28a745;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .boton:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sección del formulario de compra -->
+  <div class="formulario">
+    <h2>Formulario de Compra</h2>
+
+    <form action="/procesar_compra" method="post">
+      
+      <!-- Información del cliente -->
+      <!-- Sección de datos personales del cliente -->
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="telefono">Teléfono</label>
+      <input type="tel" id="telefono" name="telefono" required>
+
+      <!-- Dirección de envío -->
+      <!-- Sección para ingresar la dirección de envío -->
+      <label for="direccion">Dirección de envío</label>
+      <textarea id="direccion" name="direccion" rows="3" required></textarea>
+
+      <label for="ciudad">Ciudad</label>
+      <input type="text" id="ciudad" name="ciudad" required>
+      
+      <!-- Provincia o estado -->
+      <!-- Menú desplegable para seleccionar la provincia o estado -->
+      <label for="provincia">Provincia / Estado</label>
+      <select id="provincia" name="provincia" required>
+        <option value="">Seleccione una Provincia</option>
+        <option value="BT">Bocas del Toro</option>
+        <option value="CL">Coclé</option>
+        <option value="CO">Colón</option>
+        <option value="CH">Chiriquí</option>
+        <option value="DA">Darién</option>
+        <option value="HR">Herrera</option>
+        <option value="LS">Los Santos</option>
+        <option value="PA">Panamá</option>
+        <option value="PO">Panamá Oeste</option>
+        <option value="VE">Veraguas</option>
+      </select>
+
+      <!-- Método de pago -->
+      <!-- Sección para seleccionar el método de pago -->
+      <label for="pago">Método de pago</label>
+      <select id="pago" name="pago" required>
+        <option value="">Seleccione un método</option>
+        <option value="tarjeta">Tarjeta de crédito</option>
+        <option value="paypal">PayPal</option>
+        <option value="transferencia">Transferencia bancaria</option>
+      </select>
+
+      <!-- Botón de envio -->
+      <!-- Botón para confirmar la compra -->
+      <button type="submit" class="boton">Confirmar Compra</button>
+
+    </form>
+  </div>
+</body>
+</html>
